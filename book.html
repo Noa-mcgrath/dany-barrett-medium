@@ -39,14 +39,10 @@
       <p class="booking-lede" id="booking-session-name">Choose your date and time below &mdash; your booking is confirmed right here.</p>
       <p class="booking-lede">Choose online payment or pay later when booking.</p>
       <a class="booking-back" href="index.html#book">&larr; Back to the river of stars</a>
-      <div class="booking-widget" id="sb-widget">
-        <noscript>
-          <p>
-            JavaScript is required to book online here. You can also book directly at
-            <a href="https://readingswithdany.simplybook.me/v2/">readingswithdany.simplybook.me</a>.
-          </p>
-        </noscript>
-      </div>
+      <div class="booking-widget" id="sb-widget"></div>
+      <p class="booking-fallback">Having trouble with the booking form?
+        <a href="https://readingswithdany.simplybook.me/v2/">Book directly on SimplyBook</a>.
+      </p>
       <div class="pendant" aria-hidden="true">
         <span class="pendant-line"></span>
         <span class="pendant-circle"></span>
@@ -142,13 +138,17 @@
           SERVICES[service] + " — choose your date and time below.";
       }
 
-      new SimplybookWidget({
-        widget_type: "iframe",
-        url: "https://readingswithdany.simplybook.me",
-        theme: "default",
-        container_id: "sb-widget",
-        navigate: navigate,
-      });
+      if (typeof SimplybookWidget === "function") {
+        new SimplybookWidget({
+          widget_type: "iframe",
+          url: "https://readingswithdany.simplybook.me",
+          theme: "default",
+          container_id: "sb-widget",
+          navigate: navigate,
+        });
+      } else {
+        console.error("Unable to load the SimplyBook booking widget.");
+      }
 
       var yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();

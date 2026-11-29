@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <noscript><style>.star-node, .contact-toggle { display: none; }</style></noscript>
   </head>
   <body>
     <!-- ============ NAV ============ -->
@@ -107,8 +108,8 @@
       </div>
 
       <div class="about-inner">
-        <div class="arch-frame reveal" aria-hidden="true">
-          <svg class="zodiac-wheel" viewBox="0 0 400 400" fill="none">
+        <div class="arch-frame reveal">
+          <svg class="zodiac-wheel" viewBox="0 0 400 400" fill="none" aria-hidden="true">
             <circle cx="200" cy="200" r="192" />
             <circle cx="200" cy="200" r="156" />
             <circle cx="200" cy="200" r="148" />
@@ -141,16 +142,13 @@
               <text x="155" y="33">&#9811;&#65038;</text>
             </g>
           </svg>
-          <div class="arch-crown">
+          <div class="arch-crown" aria-hidden="true">
             <svg viewBox="0 0 120 40">
               <g class="crown-rays"></g>
             </svg>
           </div>
           <div class="arch-photo">
-            <svg class="placeholder-figure" viewBox="0 0 200 280" aria-hidden="true">
-              <circle cx="100" cy="90" r="34" />
-              <path d="M100 128 C 60 128 44 170 44 230 L 44 280 L 156 280 L 156 230 C 156 170 140 128 100 128 Z" />
-            </svg>
+            <img class="guide-portrait" src="danyelle-portrait.jpg" alt="Danyelle Barrett" />
           </div>
         </div>
 
@@ -322,23 +320,23 @@
           <span class="shooting-star"></span>
           <span class="shooting-star shooting-star--2"></span>
         </div>
-        <button type="button" class="star-node" data-orbit="16" data-phase="200" style="--x: 35%; --y: 32%" aria-expanded="false" aria-controls="star-card-reiki">
+        <button type="button" class="star-node" aria-expanded="false" aria-controls="star-card-reiki">
           <span class="star-core" aria-hidden="true">✦</span>
           <span class="star-label">Orion &middot; Reiki Session</span>
         </button>
-        <button type="button" class="star-node" data-orbit="24" data-phase="320" style="--x: 68%; --y: 25%" aria-expanded="false" aria-controls="star-card-cleansing">
+        <button type="button" class="star-node" aria-expanded="false" aria-controls="star-card-cleansing">
           <span class="star-core" aria-hidden="true">✦</span>
           <span class="star-label">Lyra &middot; Home Cleansing</span>
         </button>
-        <button type="button" class="star-node" data-orbit="31" data-phase="80" style="--x: 55%; --y: 57%" aria-expanded="false" aria-controls="star-card-reading">
+        <button type="button" class="star-node" aria-expanded="false" aria-controls="star-card-reading">
           <span class="star-core" aria-hidden="true">✦</span>
           <span class="star-label">Cassiopeia &middot; In-Person Reading</span>
         </button>
-        <button type="button" class="star-node" data-orbit="38" data-phase="160" style="--x: 14%; --y: 45%" aria-expanded="false" aria-controls="star-card-phone">
+        <button type="button" class="star-node" aria-expanded="false" aria-controls="star-card-phone">
           <span class="star-core" aria-hidden="true">✦</span>
           <span class="star-label">Andromeda &middot; Phone Reading</span>
         </button>
-        <button type="button" class="star-node" data-orbit="44" data-phase="35" style="--x: 86%; --y: 54%" aria-expanded="false" aria-controls="star-card-gift">
+        <button type="button" class="star-node" aria-expanded="false" aria-controls="star-card-gift">
           <span class="star-core" aria-hidden="true">✦</span>
           <span class="star-label">Pleiades &middot; Gift</span>
         </button>
@@ -348,6 +346,11 @@
         </a>
       </div>
 
+      <noscript>
+        <p class="booking-fallback">JavaScript is required to select a service here.
+          <a href="https://readingswithdany.simplybook.me/v2/">Book directly on SimplyBook</a>.
+        </p>
+      </noscript>
       <div class="star-cards">
         <article class="star-card" id="star-card-reiki" hidden>
           <span class="star-card-eyebrow">Under Orion</span>
@@ -472,6 +475,12 @@
             <span class="contact-option-value">(518) 334-2061</span>
           </a>
         </div>
+        <noscript>
+          <p class="booking-fallback">
+            <a href="mailto:readingswithdany@gmail.com">Email Dany</a> or
+            <a href="tel:+15183342061">call Dany</a>.
+          </p>
+        </noscript>
         <p class="footer-copy">&copy; <span id="year"></span> Danyelle Barrett &mdash; Reiki Energy Healing &middot; Energetic Home Cleansing &middot; Intuitive Guidance &middot; Readings</p>
       </div>
     </footer>

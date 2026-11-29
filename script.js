@@ -38,32 +38,39 @@ makeRays(document.querySelector(".fan-rays"), {
 
 // --- Scroll-reveal animations ----------------------------------------------
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
 
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => {
+    el.classList.add("reveal-pending");
+    observer.observe(el);
+  });
+}
 
 // --- Nav: scrolled state + active-section tracking ---------------------------
 
 const siteNav = document.querySelector(".site-nav");
-const navLinks = document.querySelectorAll(".nav-links a");
+const navLinks = Array.from(document.querySelectorAll(".nav-links a")).filter(
+  (link) => link.hash && link.pathname === window.location.pathname
+);
 
-if (siteNav) {
+if (siteNav && document.querySelector(".hero")) {
   const onScroll = () => siteNav.classList.toggle("scrolled", window.scrollY > 60);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }
 
-if (navLinks.length) {
+if (navLinks.length && "IntersectionObserver" in window) {
   const spy = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -219,59 +226,18 @@ starNodes.forEach((node) => {
   });
 });
 
-// --- Star points orbit the galactic axis --------------------------------------
+// --- Pause the galaxy while it is off-screen ---------------------------------
 
-const orbitNodes = Array.from(starNodes)
-  .filter((node) => node.dataset.orbit)
-  .map((node) => ({
-    node,
-    a: parseFloat(node.dataset.orbit),
-    phase: (parseFloat(node.dataset.phase || 0) * Math.PI) / 180,
-  }));
-
-if (orbitNodes.length) {
-  const rotor = document.querySelector(".milkyway-rotor");
-  const OMEGA = (2 * Math.PI) / 150; // match the galaxy's spin rate
-  let orbitAngle = 0;
-  let orbitPaused = false;
-
-  const placeOrbitNodes = () => {
-    orbitNodes.forEach(({ node, a, phase }) => {
-      const theta = phase + orbitAngle;
-      node.style.left = `${(50 + a * Math.cos(theta)).toFixed(3)}%`;
-      node.style.top = `${(36 + a * 0.7 * Math.sin(theta)).toFixed(3)}%`;
-    });
-  };
-  placeOrbitNodes();
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    let last = performance.now();
-    const tick = (now) => {
-      const dt = Math.min((now - last) / 1000, 0.5);
-      last = now;
-      if (!orbitPaused) {
-        orbitAngle += OMEGA * dt;
-        placeOrbitNodes();
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-
-    // hold the cosmos still while choosing a star
-    const setPaused = (paused) => {
-      orbitPaused = paused;
-      if (rotor) rotor.classList.toggle("paused", paused);
-    };
-    orbitNodes.forEach(({ node }) => {
-      node.addEventListener("mouseenter", () => setPaused(true));
-      node.addEventListener("mouseleave", () => setPaused(false));
-      node.addEventListener("focus", () => setPaused(true));
-      node.addEventListener("blur", () => setPaused(false));
-      node.addEventListener("touchstart", () => setPaused(true), { passive: true });
-      node.addEventListener("touchend", () => setTimeout(() => setPaused(false), 800), { passive: true });
-    });
-  }
+const milkyway = document.querySelector(".milkyway");
+if (milkyway && galaxyRotor && "IntersectionObserver" in window) {
+  let visible = false;
+  const updateGalaxy = () => galaxyRotor.classList.toggle("paused", !visible || document.hidden);
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    updateGalaxy();
+  }).observe(milkyway);
+  document.addEventListener("visibilitychange", updateGalaxy);
+  updateGalaxy();
 }
 
 // --- Footer year ------------------------------------------------------------

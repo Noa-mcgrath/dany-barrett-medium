@@ -33,6 +33,10 @@ html {
   overflow-x: clip;
 }
 
+#about, #services, #book, #contact {
+  scroll-margin-top: 4rem;
+}
+
 body {
   background: var(--bg-deep);
   color: var(--cream);
@@ -238,13 +242,13 @@ body {
 }
 
 /* scroll-reveal */
-.reveal {
+.reveal-pending {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
-.reveal.visible {
+.reveal-pending.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -621,14 +625,13 @@ body {
   display: flex;
 }
 
-.arch-photo .placeholder-figure {
+.arch-photo .guide-portrait {
   width: 100%;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
   border-radius: 999px 999px 6px 6px;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% 18%, rgba(203, 179, 145, 0.22), transparent 65%),
-    radial-gradient(ellipse 80% 45% at 50% 100%, rgba(88, 26, 40, 0.35), transparent 70%),
-    linear-gradient(180deg, #2a2e26 0%, #1b211b 60%, #12180f 100%);
-  fill: rgba(203, 179, 145, 0.28);
   box-shadow: 0 0 0 1px var(--maroon-faint); /* inner wine line inside the gold arch */
 }
 
@@ -952,8 +955,12 @@ body {
 .milkyway {
   position: relative;
   max-width: 1000px;
-  height: 460px;
+  min-height: 460px;
   margin: 2.6rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 1rem 0.5rem;
 }
 
 /* masked visual layer: the galaxy's colors feather out into the page */
@@ -992,7 +999,9 @@ body {
   will-change: transform;
 }
 
-.milkyway-rotor.paused {
+.milkyway-rotor.paused,
+.milkyway:hover .milkyway-rotor,
+.milkyway:focus-within .milkyway-rotor {
   animation-play-state: paused;
 }
 
@@ -1085,9 +1094,8 @@ body {
 /* ---- black hole: warp back to the constellations ---- */
 
 .blackhole {
-  position: absolute;
-  right: 3%;
-  bottom: 3%;
+  position: relative;
+  justify-self: center;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -1184,15 +1192,14 @@ body {
 }
 
 .star-node {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  transform: translate(-50%, -50%);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
   padding: 0.6rem;
+  width: 100%;
+  min-height: 100px;
   background: none;
   border: none;
   cursor: pointer;
@@ -1245,7 +1252,7 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-soft);
-  white-space: nowrap;
+  white-space: normal;
   opacity: 0.85;
   transition: color 0.3s ease, opacity 0.3s ease;
 }
@@ -1352,7 +1359,7 @@ body {
   }
 
   .milkyway {
-    height: 400px;
+    min-height: 400px;
   }
 
   .milkyway-canvas {
@@ -1479,6 +1486,10 @@ body {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 236, 220, 0.95) 0%, rgba(203, 179, 145, 0.5) 55%, transparent 100%);
   animation: dust-twinkle 5s ease-in-out infinite;
+}
+
+.milkyway-rotor.paused .dust {
+  animation-play-state: paused;
 }
 
 .dust--wine {
@@ -1743,6 +1754,15 @@ body {
   .fan-ornament {
     margin: 0 auto 2rem;
   }
+
+  .milkyway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .milkyway .blackhole {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1829,6 +1849,17 @@ body {
 }
 
 .booking-widget noscript a {
+  color: var(--gold);
+}
+
+.booking-fallback {
+  margin: 1.2rem auto 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.booking-fallback a {
   color: var(--gold);
 }
 
@@ -2063,6 +2094,21 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-pending {
+    transform: none;
+    transition: none;
+  }
+
+  .sky-spark,
+  .star-core,
+  .star-card,
+  .contact-options,
+  .contact-option--sun .contact-icon,
+  .contact-icon-stars circle,
   .is-refreshing .refresh-moon-orbit {
     animation: none;
   }
