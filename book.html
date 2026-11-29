@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Book a Session — Danyelle Barrett</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -65,22 +66,7 @@
       aria-describedby="site-update-description"
     >
       <div class="site-update-notice" id="site-update-notice">
-        <svg class="site-update-eclipse" viewBox="0 0 220 150" aria-hidden="true">
-          <defs>
-            <radialGradient id="site-update-sun-gradient">
-              <stop offset="0%" stop-color="#fff4d0" />
-              <stop offset="55%" stop-color="#e8bd68" />
-              <stop offset="100%" stop-color="#a96c36" />
-            </radialGradient>
-          </defs>
-          <ellipse class="eclipse-orbit" cx="110" cy="75" rx="96" ry="48" transform="rotate(-18 110 75)" />
-          <g class="eclipse-rays">
-            <path d="M110 28V15 M110 135v-13 M63 75H50 M170 75h-13 M77 42l-9-9 M152 117l-9-9 M77 108l-9 9 M152 33l-9 9" />
-          </g>
-          <circle class="eclipse-sun" cx="110" cy="75" r="36" fill="url(#site-update-sun-gradient)" />
-          <circle class="eclipse-moon" cx="132" cy="64" r="31" />
-          <path class="eclipse-star" d="M185 35 188 43 196 46 188 49 185 57 182 49 174 46 182 43Z" />
-        </svg>
+        <img class="site-update-eclipse" src="update-eclipse.png" alt="" />
         <h2 id="site-update-title">A new update is ready</h2>
         <p id="site-update-description">This site has been updated. Refresh now to continue with the latest version.</p>
         <button type="button" class="btn site-update-refresh">Refresh now</button>
@@ -93,22 +79,15 @@
         aria-describedby="refresh-transition-description"
         hidden
       >
-        <svg class="refresh-eclipse" viewBox="0 0 240 240" aria-hidden="true">
-          <defs>
-            <radialGradient id="refresh-sun-gradient">
-              <stop offset="0%" stop-color="#fff4d0" />
-              <stop offset="55%" stop-color="#e8bd68" />
-              <stop offset="100%" stop-color="#a96c36" />
-            </radialGradient>
-          </defs>
-          <circle class="eclipse-orbit" cx="120" cy="120" r="78" />
-          <g class="refresh-moon-orbit">
-            <circle class="eclipse-moon" cx="120" cy="42" r="35" />
-          </g>
+        <svg class="refresh-eclipse" viewBox="0 0 440 390" aria-hidden="true">
+          <ellipse class="eclipse-orbit" cx="213" cy="211" rx="240" ry="64" transform="rotate(-31 213 211)" />
           <g class="eclipse-rays">
-            <path d="M120 34V22 M120 218v-12 M34 120H22 M218 120h-12 M59 59l-9-9 M190 190l-9-9 M59 181l-9 9 M190 50l-9 9" />
+            <path d="M192 101V0 M192 281v100 M102 191H0 M282 191h67 M129 128L88 65 M255 254l35 61 M128 255l-45 54 M256 127l43-64 M168 104L154 38 M216 105l14-66 M105 167L34 151 M107 216l-74 20 M167 278l-13 65 M217 277l15 67 M113 145L25 100 M146 112l-41-55 M145 270l-43 71 M112 240l-51 38" />
           </g>
-          <circle class="eclipse-sun" cx="120" cy="120" r="55" fill="url(#refresh-sun-gradient)" />
+          <g class="refresh-moon-orbit">
+            <image class="eclipse-moon" href="update-moon.png" x="111" y="109" width="162" height="164" />
+          </g>
+          <image class="eclipse-sun" href="update-sun.png" x="102" y="101" width="180" height="180" />
         </svg>
         <h2 id="refresh-transition-title">The cosmos is shifting</h2>
         <p id="refresh-transition-description">The moon is passing behind the sun while we prepare your updated page.</p>
