@@ -2080,6 +2080,10 @@ body {
   animation: moon-behind-sun 10s linear forwards;
 }
 
+.is-reload-screen .refresh-moon-orbit {
+  animation-duration: 3s;
+}
+
 .refresh-transition-countdown {
   color: var(--gold-soft);
   font-size: 0.72rem;

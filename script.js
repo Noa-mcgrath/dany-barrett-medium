@@ -263,10 +263,50 @@ if (contactToggle && contactOptions) {
 const siteUpdateDialog = document.getElementById("site-update-dialog");
 const refreshTransitionDialog = document.getElementById("site-refresh-transition");
 const refreshCountdown = document.getElementById("refresh-transition-countdown");
+const refreshDescription = document.getElementById("refresh-transition-description");
+const updateNotice = document.getElementById("site-update-notice");
+const updateRefreshKey = "rwd_update_refresh";
+
+if (siteUpdateDialog && refreshTransitionDialog && refreshCountdown && refreshDescription && updateNotice) {
+  siteUpdateDialog.addEventListener("cancel", (event) => event.preventDefault());
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (navigation?.type === "reload") {
+    let updateRefresh = false;
+    try {
+      updateRefresh = sessionStorage.getItem(updateRefreshKey) === "true";
+      sessionStorage.removeItem(updateRefreshKey);
+    } catch (error) {
+      console.error("Unable to read refresh state.", error);
+    }
+
+    if (!updateRefresh) {
+      siteUpdateDialog.classList.add("is-refreshing", "is-reload-screen");
+      siteUpdateDialog.setAttribute("aria-labelledby", "refresh-transition-title");
+      siteUpdateDialog.setAttribute("aria-describedby", "refresh-transition-description");
+      updateNotice.hidden = true;
+      refreshTransitionDialog.hidden = false;
+      refreshDescription.textContent = "Welcome back. Your page is ready.";
+      refreshCountdown.textContent = "Opening your page...";
+      siteUpdateDialog.showModal();
+      window.setTimeout(() => {
+        siteUpdateDialog.close();
+        siteUpdateDialog.classList.remove("is-refreshing", "is-reload-screen");
+        siteUpdateDialog.setAttribute("aria-labelledby", "site-update-title");
+        siteUpdateDialog.setAttribute("aria-describedby", "site-update-description");
+        updateNotice.hidden = false;
+        refreshTransitionDialog.hidden = true;
+        refreshDescription.textContent = "The moon is passing behind the sun while we prepare your updated page.";
+        refreshCountdown.textContent = "Refreshing in 10 seconds";
+      }, 3000);
+    }
+  }
+}
+
 if (
   siteUpdateDialog &&
   refreshTransitionDialog &&
   refreshCountdown &&
+  updateNotice &&
   ["http:", "https:"].includes(window.location.protocol) &&
   window.crypto?.subtle
 ) {
@@ -313,7 +353,6 @@ if (
     }
   };
 
-  siteUpdateDialog.addEventListener("cancel", (event) => event.preventDefault());
   refreshButton.addEventListener("click", () => {
     if (refreshStarted) return;
     refreshStarted = true;
@@ -321,7 +360,7 @@ if (
     siteUpdateDialog.classList.add("is-refreshing");
     siteUpdateDialog.setAttribute("aria-labelledby", "refresh-transition-title");
     siteUpdateDialog.setAttribute("aria-describedby", "refresh-transition-description");
-    siteUpdateDialog.querySelector("#site-update-notice").hidden = true;
+    updateNotice.hidden = true;
     refreshTransitionDialog.hidden = false;
 
     const reloadAt = Date.now() + 10_000;
@@ -330,6 +369,11 @@ if (
       refreshCountdown.textContent =
         `Refreshing in ${secondsLeft} second${secondsLeft === 1 ? "" : "s"}`;
       if (secondsLeft === 0) {
+        try {
+          sessionStorage.setItem(updateRefreshKey, "true");
+        } catch (error) {
+          console.error("Unable to save refresh state.", error);
+        }
         window.location.reload();
         return;
       }
