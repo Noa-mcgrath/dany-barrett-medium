@@ -408,11 +408,11 @@
         <article class="star-card" id="star-card-gift" hidden>
           <span class="star-card-eyebrow">Under the Pleiades</span>
           <h4>Gift Certificate</h4>
-          <p>A gift of light for someone you love &mdash; a 30-minute in-person intuitive reading at Revibe, 94 Broad Street, Schuylerville, NY.</p>
+          <p>A gift of light for someone you love. The price depends on the service you choose to gift.</p>
           <ul class="star-card-options">
             <li>
-              <span class="option-detail">30-minute in-person reading</span>
-              <a class="btn btn--option" href="book.html?service=9">Book <span class="sparkle" aria-hidden="true">✦</span></a>
+              <span class="option-detail">Contact Dany to arrange a gift certificate</span>
+              <a class="btn btn--option" href="#contact">Get In Touch <span class="sparkle" aria-hidden="true">✦</span></a>
             </li>
           </ul>
         </article>
@@ -421,25 +421,6 @@
         <span class="pendant-line"></span>
         <span class="pendant-circle"></span>
         <span class="pendant-dot"></span>
-      </div>
-    </section>
-
-    <!-- ============ COMPLETE YOUR PAYMENT ============ -->
-    <!-- Hidden by default; revealed automatically after a visitor confirms a
-         booking on book.html. Online payment details can be added when ready. -->
-    <section class="payment" id="pay" hidden>
-      <div class="about-drop" aria-hidden="true">
-        <span class="drop-line"></span>
-        <span class="drop-diamond">✦</span>
-      </div>
-      <div class="services-heading">
-        <h3 class="eyebrow">Complete Your Payment <span class="diamond-sm" aria-hidden="true">◆</span></h3>
-        <div class="heading-rule" aria-hidden="true"></div>
-      </div>
-      <p class="payment-lede">Online payment is being set up. Please bring payment to your session.</p>
-      <div class="payment-inperson">
-        <p>You&rsquo;re all set &mdash; simply bring payment to your session.</p>
-        <button type="button" class="btn payment-dismiss">I&rsquo;ll pay at my session</button>
       </div>
     </section>
 
@@ -494,6 +475,65 @@
         <p class="footer-copy">&copy; <span id="year"></span> Danyelle Barrett &mdash; Reiki Energy Healing &middot; Energetic Home Cleansing &middot; Intuitive Guidance &middot; Readings</p>
       </div>
     </footer>
+
+    <dialog
+      class="site-update-dialog"
+      id="site-update-dialog"
+      role="alertdialog"
+      aria-labelledby="site-update-title"
+      aria-describedby="site-update-description"
+    >
+      <div class="site-update-notice" id="site-update-notice">
+        <svg class="site-update-eclipse" viewBox="0 0 220 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="site-update-sun-gradient">
+              <stop offset="0%" stop-color="#fff4d0" />
+              <stop offset="55%" stop-color="#e8bd68" />
+              <stop offset="100%" stop-color="#a96c36" />
+            </radialGradient>
+          </defs>
+          <ellipse class="eclipse-orbit" cx="110" cy="75" rx="96" ry="48" transform="rotate(-18 110 75)" />
+          <g class="eclipse-rays">
+            <path d="M110 28V15 M110 135v-13 M63 75H50 M170 75h-13 M77 42l-9-9 M152 117l-9-9 M77 108l-9 9 M152 33l-9 9" />
+          </g>
+          <circle class="eclipse-sun" cx="110" cy="75" r="36" fill="url(#site-update-sun-gradient)" />
+          <circle class="eclipse-moon" cx="132" cy="64" r="31" />
+          <path class="eclipse-star" d="M185 35 188 43 196 46 188 49 185 57 182 49 174 46 182 43Z" />
+        </svg>
+        <h2 id="site-update-title">A new update is ready</h2>
+        <p id="site-update-description">This site has been updated. Refresh now to continue with the latest version.</p>
+        <button type="button" class="btn site-update-refresh">Refresh now</button>
+      </div>
+
+      <div
+        class="site-refresh-transition"
+        id="site-refresh-transition"
+        aria-labelledby="refresh-transition-title"
+        aria-describedby="refresh-transition-description"
+        hidden
+      >
+        <svg class="refresh-eclipse" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <radialGradient id="refresh-sun-gradient">
+              <stop offset="0%" stop-color="#fff4d0" />
+              <stop offset="55%" stop-color="#e8bd68" />
+              <stop offset="100%" stop-color="#a96c36" />
+            </radialGradient>
+          </defs>
+          <circle class="eclipse-orbit" cx="120" cy="120" r="78" />
+          <g class="refresh-moon-orbit">
+            <circle class="eclipse-moon" cx="120" cy="42" r="35" />
+          </g>
+          <g class="eclipse-rays">
+            <path d="M120 34V22 M120 218v-12 M34 120H22 M218 120h-12 M59 59l-9-9 M190 190l-9-9 M59 181l-9 9 M190 50l-9 9" />
+          </g>
+          <circle class="eclipse-sun" cx="120" cy="120" r="55" fill="url(#refresh-sun-gradient)" />
+        </svg>
+        <h2 id="refresh-transition-title">The cosmos is shifting</h2>
+        <p id="refresh-transition-description">The moon is passing behind the sun while we prepare your updated page.</p>
+        <p class="refresh-transition-countdown" id="refresh-transition-countdown" aria-live="off">Refreshing in 10 seconds</p>
+      </div>
+    </dialog>
 
     <script src="script.js"></script>
   </body>

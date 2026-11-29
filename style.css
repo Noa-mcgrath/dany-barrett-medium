@@ -1913,6 +1913,161 @@ body {
   background: transparent;
 }
 
+.site-update-dialog[open] {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: clamp(1.8rem, 6vw, 3rem);
+  border: 1px solid rgba(203, 179, 145, 0.7);
+  border-radius: 999px 999px 18px 18px;
+  background: radial-gradient(ellipse at 50% 20%, rgba(88, 26, 40, 0.65), rgba(13, 27, 20, 0.98) 72%);
+  color: var(--cream);
+  text-align: center;
+  box-shadow: 0 0 50px rgba(138, 65, 82, 0.45);
+}
+
+.site-update-notice {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.site-update-notice[hidden],
+.site-refresh-transition[hidden] {
+  display: none !important;
+}
+
+.site-update-dialog::backdrop {
+  background: rgba(5, 9, 7, 0.82);
+  backdrop-filter: blur(7px);
+}
+
+.site-update-eclipse {
+  width: min(14rem, 70vw);
+  height: auto;
+  margin-bottom: -0.2rem;
+  overflow: visible;
+}
+
+.eclipse-orbit {
+  fill: none;
+  stroke: rgba(203, 179, 145, 0.62);
+  stroke-width: 1;
+}
+
+.eclipse-rays {
+  fill: none;
+  stroke: rgba(220, 193, 148, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.eclipse-sun {
+  stroke: rgba(255, 239, 195, 0.8);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 10px rgba(232, 189, 104, 0.55));
+}
+
+.eclipse-moon {
+  fill: #0d1b14;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px rgba(203, 179, 145, 0.4));
+}
+
+.eclipse-star {
+  fill: var(--gold);
+}
+
+.site-update-dialog h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  font-weight: 400;
+}
+
+.site-update-dialog p {
+  max-width: 34ch;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.site-update-refresh {
+  margin-top: 0.4rem;
+  cursor: pointer;
+}
+
+.site-update-dialog.is-refreshing[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 2rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 50% 43%, rgba(88, 26, 40, 0.42), #08120d 68%);
+  color: var(--cream);
+  text-align: center;
+  box-shadow: none;
+}
+
+.site-update-dialog.is-refreshing::backdrop {
+  background: #08120d;
+}
+
+.site-refresh-transition:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.refresh-eclipse {
+  width: min(58vw, 18rem);
+  height: auto;
+  overflow: visible;
+}
+
+.refresh-moon-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.is-refreshing .refresh-moon-orbit {
+  animation: moon-behind-sun 10s linear forwards;
+}
+
+.refresh-transition-countdown {
+  color: var(--gold-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes moon-behind-sun {
+  0% { transform: translate(-78px, 78px); }
+  50% { transform: translate(0, 78px); }
+  100% { transform: translate(78px, 78px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-refreshing .refresh-moon-orbit {
+    animation: none;
+  }
+}
+
 /* booking-confirmed banner on book.html */
 .pay-banner {
   display: flex;

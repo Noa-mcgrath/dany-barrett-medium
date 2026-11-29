@@ -279,40 +279,6 @@ if (orbitNodes.length) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// --- Payment section: revealed after a booking is confirmed -------------------
-
-const paySection = document.getElementById("pay");
-if (paySection) {
-  let pending = null;
-  try {
-    pending = JSON.parse(localStorage.getItem("rwd_pay_pending"));
-  } catch (e) {}
-  const FRESH_MS = 48 * 60 * 60 * 1000; // show for up to 48h after booking
-  if (pending && typeof pending.t === "number" && Date.now() - pending.t < FRESH_MS) {
-    paySection.hidden = false;
-
-    // spotlight the pay button matching the booked session
-    if (pending.service) {
-      const match = paySection.querySelector(`.btn--pay[data-service="${pending.service}"]`);
-      if (match) match.classList.add("suggested");
-    }
-
-    const dismiss = paySection.querySelector(".payment-dismiss");
-    if (dismiss) {
-      dismiss.addEventListener("click", () => {
-        try {
-          localStorage.removeItem("rwd_pay_pending");
-        } catch (e) {}
-        paySection.hidden = true;
-      });
-    }
-
-    if (window.location.hash === "#pay") {
-      paySection.scrollIntoView({ behavior: "smooth" });
-    }
-  }
-}
-
 // --- Get In Touch: reveal email + phone options -------------------------------
 
 const contactToggle = document.querySelector(".contact-toggle");
@@ -324,4 +290,91 @@ if (contactToggle && contactOptions) {
     contactToggle.setAttribute("aria-expanded", String(!isOpen));
     contactOptions.hidden = isOpen;
   });
+}
+
+// --- Detect deployed site updates -------------------------------------------
+
+const siteUpdateDialog = document.getElementById("site-update-dialog");
+const refreshTransitionDialog = document.getElementById("site-refresh-transition");
+const refreshCountdown = document.getElementById("refresh-transition-countdown");
+if (
+  siteUpdateDialog &&
+  refreshTransitionDialog &&
+  refreshCountdown &&
+  ["http:", "https:"].includes(window.location.protocol) &&
+  window.crypto?.subtle
+) {
+  const siteFiles = ["index.html", "book.html", "style.css", "script.js"];
+  const refreshButton = siteUpdateDialog.querySelector(".site-update-refresh");
+  let currentSignature;
+  let checkInProgress = false;
+  let refreshStarted = false;
+
+  const getSiteSignature = async () => {
+    const hashes = await Promise.all(
+      siteFiles.map(async (file, index) => {
+        const url = new URL(file, window.location.href);
+        url.searchParams.set("_update_check", `${Date.now()}-${index}`);
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Update check failed for ${file}: ${response.status}`);
+        }
+        const bytes = await response.arrayBuffer();
+        const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest), (byte) =>
+          byte.toString(16).padStart(2, "0")
+        ).join("");
+      })
+    );
+    return hashes.join(":");
+  };
+
+  const checkForUpdate = async () => {
+    if (checkInProgress || document.hidden || siteUpdateDialog.open) return;
+    checkInProgress = true;
+    try {
+      const signature = await getSiteSignature();
+      if (currentSignature === undefined) {
+        currentSignature = signature;
+      } else if (signature !== currentSignature) {
+        siteUpdateDialog.showModal();
+        window.clearInterval(updateCheckTimer);
+      }
+    } catch (error) {
+      console.error("Unable to check for site updates.", error);
+    } finally {
+      checkInProgress = false;
+    }
+  };
+
+  siteUpdateDialog.addEventListener("cancel", (event) => event.preventDefault());
+  refreshButton.addEventListener("click", () => {
+    if (refreshStarted) return;
+    refreshStarted = true;
+    refreshButton.disabled = true;
+    siteUpdateDialog.classList.add("is-refreshing");
+    siteUpdateDialog.setAttribute("aria-labelledby", "refresh-transition-title");
+    siteUpdateDialog.setAttribute("aria-describedby", "refresh-transition-description");
+    siteUpdateDialog.querySelector("#site-update-notice").hidden = true;
+    refreshTransitionDialog.hidden = false;
+
+    const reloadAt = Date.now() + 10_000;
+    const updateCountdown = () => {
+      const secondsLeft = Math.max(0, Math.ceil((reloadAt - Date.now()) / 1000));
+      refreshCountdown.textContent =
+        `Refreshing in ${secondsLeft} second${secondsLeft === 1 ? "" : "s"}`;
+      if (secondsLeft === 0) {
+        window.location.reload();
+        return;
+      }
+      window.setTimeout(updateCountdown, Math.min(1000, reloadAt - Date.now()));
+    };
+    updateCountdown();
+  });
+
+  const updateCheckTimer = window.setInterval(checkForUpdate, 60_000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkForUpdate();
+  });
+  checkForUpdate();
 }
