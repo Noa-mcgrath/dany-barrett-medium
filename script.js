@@ -226,16 +226,60 @@ starNodes.forEach((node) => {
   });
 });
 
-// --- Pause the galaxy while it is off-screen ---------------------------------
+// --- Orbit booking stars while the galaxy is visible -------------------------
 
 const milkyway = document.querySelector(".milkyway");
-if (milkyway && galaxyRotor && "IntersectionObserver" in window) {
-  let visible = false;
-  const updateGalaxy = () => galaxyRotor.classList.toggle("paused", !visible || document.hidden);
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    updateGalaxy();
-  }).observe(milkyway);
+if (milkyway && galaxyRotor) {
+  const orbitMedia = window.matchMedia("(min-width: 921px) and (prefers-reduced-motion: no-preference)");
+  const orbitNodes = Array.from(starNodes, (node) => ({
+    node,
+    radius: Number(node.dataset.orbit),
+    phase: Number(node.dataset.phase) * Math.PI / 180,
+  }));
+  let visible = true;
+  let frame = null;
+  let lastTime = null;
+  let orbitAngle = 0;
+
+  const placeStars = () => {
+    orbitNodes.forEach(({ node, radius, phase }) => {
+      const theta = phase + orbitAngle;
+      const x = (radius / 44 * Math.cos(theta)).toFixed(5);
+      node.style.setProperty("--orbit-x", `calc(50% + (50% - 6rem) * ${x})`);
+      node.style.setProperty("--orbit-y", `${(46 + radius * 0.7 * Math.sin(theta)).toFixed(3)}%`);
+    });
+  };
+
+  const tick = (now) => {
+    if (lastTime !== null) {
+      orbitAngle += Math.min((now - lastTime) / 1000, 0.5) * 2 * Math.PI / 150;
+    }
+    lastTime = now;
+    placeStars();
+    frame = requestAnimationFrame(tick);
+  };
+
+  const updateGalaxy = () => {
+    const paused = !visible || document.hidden;
+    galaxyRotor.classList.toggle("paused", paused);
+    milkyway.classList.toggle("milkyway--orbit", orbitMedia.matches);
+    if (!paused && orbitMedia.matches && frame === null) {
+      placeStars();
+      frame = requestAnimationFrame(tick);
+    } else if ((paused || !orbitMedia.matches) && frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+      lastTime = null;
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      updateGalaxy();
+    }).observe(milkyway);
+  }
+  orbitMedia.addEventListener("change", updateGalaxy);
   document.addEventListener("visibilitychange", updateGalaxy);
   updateGalaxy();
 }

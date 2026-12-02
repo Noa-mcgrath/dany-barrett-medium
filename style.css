@@ -999,9 +999,7 @@ body {
   will-change: transform;
 }
 
-.milkyway-rotor.paused,
-.milkyway:hover .milkyway-rotor,
-.milkyway:focus-within .milkyway-rotor {
+.milkyway-rotor.paused {
   animation-play-state: paused;
 }
 
@@ -1181,7 +1179,7 @@ body {
 
 .milkyway-path path,
 .milkyway-path ellipse {
-  stroke: rgba(203, 179, 145, 0.16);
+  stroke: rgba(203, 179, 145, 0.06);
   stroke-width: 1;
   stroke-dasharray: 3 9;
   fill: none;
@@ -2186,6 +2184,24 @@ body {
 }
 
 @media (min-width: 921px) {
+  .milkyway--orbit {
+    min-height: 560px;
+  }
+
+  .milkyway--orbit .star-node {
+    position: absolute;
+    left: var(--orbit-x);
+    top: var(--orbit-y);
+    width: 12rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .milkyway--orbit .blackhole {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
   .site-nav,
   .site-nav.scrolled {
     padding-left: 2rem;
