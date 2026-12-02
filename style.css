@@ -2184,3 +2184,76 @@ body {
   border-color: var(--cream);
   box-shadow: 0 0 40px rgba(203, 179, 145, 0.35);
 }
+
+@media (min-width: 921px) {
+  .site-nav,
+  .site-nav.scrolled {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .nav-wordmark {
+    font-size: 1.3rem;
+  }
+
+  .nav-links {
+    gap: 0.8rem;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .btn,
+  .constellation-service,
+  .disclosure-prompt,
+  .star-label,
+  .blackhole-label,
+  .star-card-eyebrow,
+  .option-detail,
+  .footer-copy,
+  .contact-option-label,
+  .booking-back,
+  .payment-note,
+  .pay-banner,
+  .site-update-dialog .refresh-transition-countdown {
+    font-size: 0.875rem;
+  }
+
+  .btn,
+  .eyebrow,
+  .footer-copy,
+  .booking-back,
+  .pay-banner {
+    letter-spacing: 0.18em;
+  }
+
+  .hero-list li {
+    font-size: 1.0625rem;
+    letter-spacing: 0.3em;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+  }
+
+  .about-body,
+  .card-arch--text p,
+  .star-card p,
+  .booking-fallback,
+  .payment-inperson p,
+  .site-refresh-transition p:not(.refresh-transition-countdown) {
+    font-size: 1.0625rem;
+  }
+
+  .about-pull,
+  .booking-lede,
+  .payment-lede {
+    font-size: 1.5rem;
+  }
+
+  .contact-option-value {
+    font-size: 1.3rem;
+  }
+}
