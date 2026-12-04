@@ -198,6 +198,53 @@ body {
   box-shadow: 0 0 28px rgba(138, 65, 82, 0.3);
 }
 
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid rgba(203, 179, 145, 0.7);
+  border-radius: 50%;
+  background: rgba(13, 27, 20, 0.95);
+  color: var(--cream);
+  box-shadow: 0 0 18px rgba(138, 65, 82, 0.3);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-to-top svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  fill: var(--gold);
+  stroke: var(--gold);
+  stroke-width: 1;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(203, 179, 145, 0.7));
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: var(--maroon);
+  box-shadow: 0 0 24px rgba(154, 74, 90, 0.6);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
 /* four-point star sparkles — slim points, bright core, soft glow */
 .sparkle {
   position: relative;
